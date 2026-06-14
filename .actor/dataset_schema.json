@@ -1,0 +1,57 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the preemption event"
+    },
+    "type": {
+      "type": "string",
+      "description": "Event type: executive_order, court_case, doj_action, agency_guidance"
+    },
+    "title": {
+      "type": "string",
+      "description": "Official title of the federal action or case name"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Plain-language summary of the event"
+    },
+    "riskScore": {
+      "type": "integer",
+      "description": "Calculated preemption risk score (0-100)"
+    },
+    "riskLevel": {
+      "type": "string",
+      "description": "Risk level: low, medium, high, critical"
+    },
+    "affectedStates": {
+      "type": "array",
+      "description": "State codes affected (CO, CA, CT, IL)"
+    },
+    "timeline": {
+      "type": "string",
+      "description": "Timeline: immediate, near_term, medium_term, long_term"
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "Explanation of the risk assessment"
+    },
+    "recommendedActions": {
+      "type": "array",
+      "description": "Recommended compliance actions"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "description": "URL to the source document"
+    },
+    "datePublished": {
+      "type": "string",
+      "description": "Publication date"
+    },
+    "ragChunks": {
+      "type": "array",
+      "description": "RAG-optimized content chunks"
+    }
+  }
+}

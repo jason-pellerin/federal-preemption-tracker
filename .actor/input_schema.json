@@ -1,0 +1,151 @@
+{
+  "title": "Federal Preemption Risk Tracker - AI Regulation Compliance Monitor",
+  "description": "Configure real-time monitoring of federal preemption risks affecting state AI regulations. Track Executive Orders, DOJ enforcement, federal court litigation, and agency rules impacting Colorado AI Act (CAIA), California SB 1047, and state algorithmic discrimination laws. Essential for AI compliance teams, legal departments, and agentic AI systems.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchMode": {
+      "title": "Intelligence Gathering Mode",
+      "description": "Select the scope of federal preemption monitoring. 'Comprehensive' scans all sources (recommended for full compliance coverage). Individual modes focus on specific federal authorities for targeted monitoring.",
+      "type": "string",
+      "enum": [
+        "comprehensive",
+        "courtCases",
+        "executiveOrders",
+        "dojActions",
+        "federalRegister",
+        "stateConflicts",
+        "riskAssessment"
+      ],
+      "default": "comprehensive",
+      "enumTitles": [
+        "Comprehensive Scan - All Federal Sources (Recommended)",
+        "Federal Court Cases - Preemption Litigation",
+        "Executive Orders - Presidential AI Policy",
+        "DOJ Actions - Enforcement & Guidance",
+        "Federal Register - Rules & Proposed Rules",
+        "State Conflict Analysis - Provision Mapping",
+        "Risk Assessment Report - Full Compliance Audit"
+      ],
+      "sectionCaption": "Search Configuration",
+      "sectionDescription": "Configure what federal preemption data to monitor for your state AI compliance strategy"
+    },
+    "targetStates": {
+      "title": "Target State Regulations",
+      "description": "Select state AI regulations to monitor for federal preemption risks. Colorado (CAIA SB 24-205) and California (SB 1047) are highest-impact. 'ALL' monitors all tracked state AI laws.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["CO", "CA", "CT", "IL", "TX", "NY", "VA", "WA", "ALL"]
+      },
+      "default": ["CO", "CA"],
+      "editor": "select",
+      "prefill": ["CO", "CA"]
+    },
+    "keywords": {
+      "title": "Additional Search Keywords",
+      "description": "Add custom keywords to expand search scope (comma-separated). Default keywords include: AI regulation, algorithmic discrimination, preemption, disparate impact, automated decision systems.",
+      "type": "string",
+      "default": "",
+      "editor": "textfield"
+    },
+    "dateRangeStart": {
+      "title": "Monitor From Date",
+      "description": "Start date for federal action monitoring (YYYY-MM-DD format). Defaults to 6 months ago for comprehensive coverage of recent regulatory developments.",
+      "type": "string",
+      "default": "",
+      "editor": "datepicker"
+    },
+    "dateRangeEnd": {
+      "title": "Monitor Until Date",
+      "description": "End date for monitoring window (YYYY-MM-DD format). Defaults to today. Set future dates for scheduled monitoring.",
+      "type": "string",
+      "default": "",
+      "editor": "datepicker"
+    },
+    "courtTypes": {
+      "title": "Federal Court Levels",
+      "description": "Select federal court levels to monitor for preemption litigation. Supreme Court and Circuit Courts have highest precedential impact on state AI law validity.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["scotus", "circuit", "district", "all"]
+      },
+      "default": ["scotus", "circuit"],
+      "editor": "select",
+      "sectionCaption": "Data Source Filters",
+      "sectionDescription": "Fine-tune which federal sources to include in preemption monitoring"
+    },
+    "includeProposedRules": {
+      "title": "Include Proposed Rules (NPRMs)",
+      "description": "Monitor Notices of Proposed Rulemaking from federal agencies. Proposed rules signal future regulatory direction and provide early warning of preemption risks.",
+      "type": "boolean",
+      "default": true
+    },
+    "includeFinalRules": {
+      "title": "Include Final Rules",
+      "description": "Monitor final rules published in the Federal Register. Final rules have immediate legal effect and may directly preempt state AI regulations.",
+      "type": "boolean",
+      "default": true
+    },
+    "includeExecutiveOrders": {
+      "title": "Include Executive Orders",
+      "description": "Track Executive Orders affecting AI policy and state regulation. Critical for monitoring EO 14281 (Removing Barriers to AI) and similar presidential actions.",
+      "type": "boolean",
+      "default": true
+    },
+    "riskScoreThreshold": {
+      "title": "Minimum Risk Score",
+      "description": "Filter results by preemption risk score (0-100). Lower thresholds capture more events; higher thresholds focus on critical risks. Recommended: 25 for comprehensive monitoring, 50 for high-priority alerts.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 25,
+      "sectionCaption": "Output Configuration",
+      "sectionDescription": "Configure risk thresholds and output format for your compliance workflow"
+    },
+    "maxResults": {
+      "title": "Maximum Results Per Source",
+      "description": "Limit results per data source. Higher values provide comprehensive coverage; lower values reduce processing time and API costs.",
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 500,
+      "default": 100
+    },
+    "outputFormat": {
+      "title": "Output Format",
+      "description": "Select output format optimized for your use case. 'Agent Optimized' includes RAG chunks and structured metadata for AI agent consumption. 'Compliance Report' generates audit-ready documentation.",
+      "type": "string",
+      "enum": ["detailed", "summary", "agent_optimized", "compliance_report"],
+      "default": "agent_optimized",
+      "enumTitles": [
+        "Detailed - Full event data for human review",
+        "Summary - Executive dashboard metrics",
+        "Agent Optimized - LLM/RAG-ready with chunks (Recommended for AI)",
+        "Compliance Report - Audit documentation format"
+      ]
+    },
+    "courtListenerApiToken": {
+      "title": "CourtListener API Token (Optional)",
+      "description": "Your CourtListener API token for enhanced federal court data access. Free tokens available at courtlistener.com. Increases rate limits and enables full-text search.",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "API Configuration",
+      "sectionDescription": "Optional API credentials for enhanced data access"
+    },
+    "webhookUrl": {
+      "title": "Alert Webhook URL",
+      "description": "Receive real-time notifications when critical preemption risks are detected. Supports n8n, Zapier, Make, and custom webhook endpoints.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Configure proxy settings for web scraping of DOJ and White House sources. Apify proxy recommended for reliability.",
+      "editor": "proxy"
+    }
+  },
+  "required": []
+}

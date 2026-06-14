@@ -1,0 +1,65 @@
+{
+  "actorSpecification": 1,
+  "name": "federal-preemption-tracker",
+  "title": "Federal Preemption Risk Tracker - AI Regulation Compliance Intelligence",
+  "description": "Real-time monitoring of federal preemption risks for state AI regulations. Track Executive Orders, DOJ actions, federal court litigation, and regulatory changes affecting Colorado AI Act (SB 24-205), California SB 1047, and state algorithmic discrimination laws. Essential compliance intelligence for AI deployers, legal teams, and agentic AI systems navigating the state-federal regulatory friction.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Federal Preemption Events",
+      "views": {
+        "overview": {
+          "title": "Preemption Risk Overview",
+          "transformation": {
+            "fields": ["id", "type", "title", "riskScore", "riskLevel", "affectedStates", "timeline", "sourceUrl", "datePublished"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "id": { "label": "ID", "format": "text" },
+              "type": { "label": "Type", "format": "text" },
+              "title": { "label": "Title", "format": "text" },
+              "riskScore": { "label": "Risk", "format": "number" },
+              "riskLevel": { "label": "Level", "format": "text" },
+              "affectedStates": { "label": "States", "format": "text" },
+              "timeline": { "label": "Timeline", "format": "text" },
+              "sourceUrl": { "label": "Source", "format": "link" },
+              "datePublished": { "label": "Date", "format": "date" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "meta": {
+    "author": "AI Solutionist (Jason Pellerin)",
+    "homepage": "https://jasonpellerin.com",
+    "support": "jason@jasonpellerin.com"
+  },
+  "useCases": [
+    {
+      "title": "Colorado AI Act Compliance Monitoring",
+      "description": "Track federal preemption risks before June 2026 CAIA deadline. $20K per violation."
+    },
+    {
+      "title": "AI Agent RAG Integration",
+      "description": "Feed compliance chatbots with pre-chunked, risk-scored federal intelligence."
+    },
+    {
+      "title": "Multi-State Regulatory Tracking",
+      "description": "Monitor federal actions affecting CO, CA, CT, IL AI regulations simultaneously."
+    }
+  ],
+  "exampleRunInput": {
+    "searchMode": "comprehensive",
+    "targetStates": ["CO", "CA"],
+    "outputFormat": "agent_optimized",
+    "riskScoreThreshold": 25,
+    "maxResults": 100
+  }
+}

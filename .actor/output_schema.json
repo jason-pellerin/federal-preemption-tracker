@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Federal Preemption Risk Tracker Output",
+  "description": "Real-time federal preemption events affecting state AI regulations including Executive Orders, DOJ actions, court cases, and agency guidance with risk scores and RAG-ready chunks.",
+  "properties": {
+    "preemptionEvents": {
+      "type": "string",
+      "title": "Preemption Events",
+      "description": "All federal preemption events with risk scores and compliance intelligence",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "overview": {
+      "type": "string",
+      "title": "Risk Overview",
+      "description": "Summarized view of preemption risks by type, score, and affected states",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "demoCache": {
+      "type": "string",
+      "title": "Demo Cache (Embeddable)",
+      "description": "Simplified data for embeddable widgets and demos",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/DEMO_CACHE"
+    }
+  }
+}
